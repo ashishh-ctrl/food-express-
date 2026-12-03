@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress - Order Food</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#fff8f0;
+color:#222;
+}
+
+header{
+background:#ff5722;
+color:white;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{font-size:24px;font-weight:bold}
+
+.hero{
+text-align:center;
+padding:45px 15px;
+background:#ffeadc;
+}
+
+.hero h1{font-size:32px;margin-bottom:10px}
+
+.container{
+max-width:950px;
+margin:auto;
+padding:20px;
+}
+
+.food-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;
+}
+
+.food{
+background:white;
+text-align:center;
+border-radius:14px;
+overflow:hidden;
+padding-bottom:17px;
+box-shadow:0 3px 12px #0002;
+}
+
+.food img{
+width:100%;
+height:155px;
+object-fit:cover;
+}
+
+.food h3{margin:12px}
+
+.food p{
+color:#ff5722;
+font-weight:bold;
+margin:10px;
+}
+
+button{
+background:#ff5722;
+color:white;
+border:0;
+padding:11px 16px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:active{transform:scale(.96)}
+
+.cart,.checkout,.success{
+background:white;
+padding:20px;
+margin-top:25px;
+border-radius:12px;
+box-shadow:0 2px 10px #0001;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:13px 0;
+border-bottom:1px solid #eee;
+flex-wrap:wrap;
+}
+
+.controls{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.remove{background:#333}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:9px 0;
+border:1px solid #ccc;
+border-radius:7px;
+font-size:15px;
+}
+
+textarea{height:85px}
+
+.payment-option{
+display:block;
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.payment-option input{
+width:auto;
+margin-right:8px;
+}
+
+.bill-row{
+display:flex;
+justify-content:space-between;
+padding:8px 0;
+}
+
+.grand-total{
+border-top:1px solid #ddd;
+font-size:20px;
+font-weight:bold;
+margin-top:8px;
+padding-top:12px;
+}
+
+.success{
+display:none;
+text-align:center;
+border:2px solid #16a34a;
+}
+
+.success h2{color:#16a34a;margin-bottom:12px}
+
+footer{
+text-align:center;
+background:#222;
+color:white;
+padding:22px;
+margin-top:30px;
+}
+
+.small{font-size:13px;color:#777;margin-top:8px}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🍔 FoodExpress</div>
+<div>🛒 Cart: <span id="count">0</span></div>
+</header>
+
+<section class="hero">
+<h1>Hungry? Order Now!</h1>
+<p>Delicious food delivered to your doorstep.</p>
+</section>
+
+<div class="container">
+
+<h2>🍕 Our Popular Food</h2>
+<br>
+
+<div class="food-list">
+
+<div class="food">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+<h3>Cheese Pizza</h3>
+<p>₹199</p>
+<button onclick="addFood('Cheese Pizza',199)">Add to Cart</button>
+</div>
+
+<div class="food">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+<h3>Veg Burger</h3>
+<p>₹99</p>
+<button onclick="addFood('Veg Burger',99)">Add to Cart</button>
+</div>
+
+<div class="food">
+<img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500" alt="Biryani">
+<h3>Chicken Biryani</h3>
+<p>₹149</p>
+<button onclick="addFood('Chicken Biryani',149)">Add to Cart</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>🛒 Your Cart</h2>
+<br>
+<div id="items">Your cart is empty.</div>
+
+<br>
+
+<div class="bill-row">
+<span>Subtotal</span>
+<span>₹<span id="subtotal">0</span></span>
+</div>
+
+<div class="bill-row">
+<span>Delivery Charge</span>
+<span>₹<span id="delivery">0</span></span>
+</div>
+
+<div class="bill-row grand-total">
+<span>Total Amount</span>
+<span>₹<span id="total">0</span></span>
+</div>
+</div>
+
+<div class="checkout">
+
+<h2>📦 Customer Details</h2>
+
+<input id="name" placeholder="Enter Your Name">
+
+<input id="phone" type="tel" maxlength="10" placeholder="Mobile Number">
+
+<textarea id="address" placeholder="Full Delivery Address"></textarea>
+
+<br>
+
+<h3>💳 Select Payment Method</h3>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="COD" checked>
+💵 Cash on Delivery
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Demo Online Payment">
+📱 Online Payment (Demo Only)
+</label>
+
+<p class="small">
+Online Payment is currently a demo. No real payment will be collected.
+</p>
+
+<br>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<div class="success" id="success">
+<h2>🎉 Order Confirmed!</h2>
+<p>Your order details are ready.</p>
+<br>
+<p>Order ID: <b id="orderId"></b></p>
+<p>Payment: <b id="orderPayment"></b></p>
+<p>Total: ₹<b id="orderTotal"></b></p>
+<br>
+<button onclick="sendWhatsApp()">Send Order on WhatsApp</button>
+<p class="small">WhatsApp पर भेजने के लिए Send दबाना होगा।</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 FoodExpress</p>
+<p>Fresh Food, Fast Delivery ❤️</p>
+</footer>
+
+<script>
+
+let cart=[];
+let currentOrder=null;
+const deliveryCharge=20;
+
+// Add Food
+function addFood(name,price){
+
+let item=cart.find(x=>x.name===name);
+
+if(item){
+item.qty++;
+}else{
+cart.push({name,price,qty:1});
+}
+
+renderCart();
+}
+
+// Change Quantity
+function changeQty(name,amount){
+
+let item=cart.find(x=>x.name===name);
+
+if(!item)return;
+
+item.qty+=amount;
+
+if(item.qty<=0){
+cart=cart.filter(x=>x.name!==name);
+}
+
+renderCart();
+}
+
+// Remove Food
+function removeFood(name){
+
+cart=cart.filter(x=>x.name!==name);
+renderCart();
+
+}
+
+// Update Cart
+function renderCart(){
+
+let count=0;
+let subtotal=0;
+
+cart.forEach(item=>{
+count+=item.qty;
+subtotal+=item.price*item.qty;
+});
+
+let delivery=cart.length>0?deliveryCharge:0;
+let total=subtotal+delivery;
+
+document.getElementById("count").innerText=count;
+document.getElementById("subtotal").innerText=subtotal;
+document.getElementById("delivery").innerText=delivery;
+document.getElementById("total").innerText=total;
+
+if(cart.length===0){
+document.getElementById("items").innerText="Your cart is empty.";
+return;
+}
+
+document.getElementById("items").innerHTML=
+cart.map(item=>`
+<div class="cart-item">
+<div>
+<b>${item.name}</b><br>
+₹${item.price} each
+</div>
+
+<div class="controls">
+<button onclick="changeQty('${item.name}',-1)">−</button>
+<b>${item.qty}</b>
+<button onclick="changeQty('${item.name}',1)">+</button>
+<button class="remove" onclick="removeFood('${item.name}')">Remove</button>
+</div>
+
+</div>
+`).join("");
+
+}
+
+// Place Order
+function placeOrder(){
+
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let address=document.getElementById("address").value.trim();
+
+if(cart.length===0){
+alert("Please add food to cart!");
+return;
+}
+
+if(!name||!/^[6-9][0-9]{9}$/.test(phone)||!address){
+alert("Please enter valid customer details!");
+return;
+}
+
+let payment=document.querySelector('input[name="payment"]:checked').value;
+
+let subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+let total=subtotal+deliveryCharge;
+
+let orderId="FX"+Date.now().toString().slice(-8);
+
+currentOrder={
+id:orderId,
+name:name,
+phone:phone,
+address:address,
+payment:payment,
+items:cart.map(item=>({...item})),
+subtotal:subtotal,
+delivery:deliveryCharge,
+total:total
+};
+
+document.getElementById("orderId").innerText=orderId;
+document.getElementById("orderPayment").innerText=payment;
+document.getElementById("orderTotal").innerText=total;
+
+document.getElementById("success").style.display="block";
+
+document.getElementById("success").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+// Send WhatsApp
+function sendWhatsApp(){
+
+if(!currentOrder)return;
+
+let o=currentOrder;
+
+let message="NEW ORDER - FoodExpress\n\n";
+message+="Order ID: "+o.id+"\n";
+message+="Customer: "+o.name+"\n";
+message+="Phone: "+o.phone+"\n";
+message+="Address: "+o.address+"\n";
+message+="Payment: "+o.payment+"\n\n";
+message+="ORDER ITEMS:\n";
+
+o.items.forEach(item=>{
+message+=item.name+" x "+item.qty+" = Rs."+(item.price*item.qty)+"\n";
+});
+
+message+="\nSubtotal: Rs."+o.subtotal;
+message+="\nDelivery: Rs."+o.delivery;
+message+="\nTOTAL: Rs."+o.total;
+
+let whatsappNumber="91XXXXXXXXXX";
+
+window.open(
+"https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),
+"_blank"
+);
+
+}
+
+</script>
+
+</body>
+</html>
