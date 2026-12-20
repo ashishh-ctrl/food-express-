@@ -1,456 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FoodExpress - Order Food</title>
-
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FoodExpress | Royal Taste</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:Arial,sans-serif;
-background:#fff8f0;
-color:#222;
-}
-
-header{
-background:#ff5722;
-color:white;
-padding:18px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.logo{font-size:24px;font-weight:bold}
-
-.hero{
-text-align:center;
-padding:45px 15px;
-background:#ffeadc;
-}
-
-.hero h1{font-size:32px;margin-bottom:10px}
-
-.container{
-max-width:950px;
-margin:auto;
-padding:20px;
-}
-
-.food-list{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:18px;
-}
-
-.food{
-background:white;
-text-align:center;
-border-radius:14px;
-overflow:hidden;
-padding-bottom:17px;
-box-shadow:0 3px 12px #0002;
-}
-
-.food img{
-width:100%;
-height:155px;
-object-fit:cover;
-}
-
-.food h3{margin:12px}
-
-.food p{
-color:#ff5722;
-font-weight:bold;
-margin:10px;
-}
-
-button{
-background:#ff5722;
-color:white;
-border:0;
-padding:11px 16px;
-border-radius:8px;
-cursor:pointer;
-font-weight:bold;
-}
-
-button:active{transform:scale(.96)}
-
-.cart,.checkout,.success{
-background:white;
-padding:20px;
-margin-top:25px;
-border-radius:12px;
-box-shadow:0 2px 10px #0001;
-}
-
-.cart-item{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-padding:13px 0;
-border-bottom:1px solid #eee;
-flex-wrap:wrap;
-}
-
-.controls{
-display:flex;
-align-items:center;
-gap:8px;
-}
-
-.remove{background:#333}
-
-input,textarea{
-width:100%;
-padding:12px;
-margin:9px 0;
-border:1px solid #ccc;
-border-radius:7px;
-font-size:15px;
-}
-
-textarea{height:85px}
-
-.payment-option{
-display:block;
-padding:12px;
-margin:10px 0;
-border:1px solid #ddd;
-border-radius:8px;
-}
-
-.payment-option input{
-width:auto;
-margin-right:8px;
-}
-
-.bill-row{
-display:flex;
-justify-content:space-between;
-padding:8px 0;
-}
-
-.grand-total{
-border-top:1px solid #ddd;
-font-size:20px;
-font-weight:bold;
-margin-top:8px;
-padding-top:12px;
-}
-
-.success{
-display:none;
-text-align:center;
-border:2px solid #16a34a;
-}
-
-.success h2{color:#16a34a;margin-bottom:12px}
-
-footer{
-text-align:center;
-background:#222;
-color:white;
-padding:22px;
-margin-top:30px;
-}
-
-.small{font-size:13px;color:#777;margin-top:8px}
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="logo">🍔 FoodExpress</div>
-<div>🛒 Cart: <span id="count">0</span></div>
-</header>
-
-<section class="hero">
-<h1>Hungry? Order Now!</h1>
-<p>Delicious food delivered to your doorstep.</p>
-</section>
-
-<div class="container">
-
-<h2>🍕 Our Popular Food</h2>
-<br>
-
-<div class="food-list">
-
-<div class="food">
-<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
-<h3>Cheese Pizza</h3>
-<p>₹199</p>
-<button onclick="addFood('Cheese Pizza',199)">Add to Cart</button>
-</div>
-
-<div class="food">
-<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
-<h3>Veg Burger</h3>
-<p>₹99</p>
-<button onclick="addFood('Veg Burger',99)">Add to Cart</button>
-</div>
-
-<div class="food">
-<img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500" alt="Biryani">
-<h3>Chicken Biryani</h3>
-<p>₹149</p>
-<button onclick="addFood('Chicken Biryani',149)">Add to Cart</button>
-</div>
-
-</div>
-
-<div class="cart">
-<h2>🛒 Your Cart</h2>
-<br>
-<div id="items">Your cart is empty.</div>
-
-<br>
-
-<div class="bill-row">
-<span>Subtotal</span>
-<span>₹<span id="subtotal">0</span></span>
-</div>
-
-<div class="bill-row">
-<span>Delivery Charge</span>
-<span>₹<span id="delivery">0</span></span>
-</div>
-
-<div class="bill-row grand-total">
-<span>Total Amount</span>
-<span>₹<span id="total">0</span></span>
-</div>
-</div>
-
-<div class="checkout">
-
-<h2>📦 Customer Details</h2>
-
-<input id="name" placeholder="Enter Your Name">
-
-<input id="phone" type="tel" maxlength="10" placeholder="Mobile Number">
-
-<textarea id="address" placeholder="Full Delivery Address"></textarea>
-
-<br>
-
-<h3>💳 Select Payment Method</h3>
-
-<label class="payment-option">
-<input type="radio" name="payment" value="COD" checked>
-💵 Cash on Delivery
-</label>
-
-<label class="payment-option">
-<input type="radio" name="payment" value="Demo Online Payment">
-📱 Online Payment (Demo Only)
-</label>
-
-<p class="small">
-Online Payment is currently a demo. No real payment will be collected.
-</p>
-
-<br>
-
-<button onclick="placeOrder()">Place Order</button>
-
-</div>
-
-<div class="success" id="success">
-<h2>🎉 Order Confirmed!</h2>
-<p>Your order details are ready.</p>
-<br>
-<p>Order ID: <b id="orderId"></b></p>
-<p>Payment: <b id="orderPayment"></b></p>
-<p>Total: ₹<b id="orderTotal"></b></p>
-<br>
-<button onclick="sendWhatsApp()">Send Order on WhatsApp</button>
-<p class="small">WhatsApp पर भेजने के लिए Send दबाना होगा।</p>
-</div>
-
-</div>
-
-<footer>
-<p>© 2026 FoodExpress</p>
-<p>Fresh Food, Fast Delivery ❤️</p>
-</footer>
-
-<script>
-
-let cart=[];
-let currentOrder=null;
-const deliveryCharge=20;
-
-// Add Food
-function addFood(name,price){
-
-let item=cart.find(x=>x.name===name);
-
-if(item){
-item.qty++;
-}else{
-cart.push({name,price,qty:1});
-}
-
-renderCart();
-}
-
-// Change Quantity
-function changeQty(name,amount){
-
-let item=cart.find(x=>x.name===name);
-
-if(!item)return;
-
-item.qty+=amount;
-
-if(item.qty<=0){
-cart=cart.filter(x=>x.name!==name);
-}
-
-renderCart();
-}
-
-// Remove Food
-function removeFood(name){
-
-cart=cart.filter(x=>x.name!==name);
-renderCart();
-
-}
-
-// Update Cart
-function renderCart(){
-
-let count=0;
-let subtotal=0;
-
-cart.forEach(item=>{
-count+=item.qty;
-subtotal+=item.price*item.qty;
-});
-
-let delivery=cart.length>0?deliveryCharge:0;
-let total=subtotal+delivery;
-
-document.getElementById("count").innerText=count;
-document.getElementById("subtotal").innerText=subtotal;
-document.getElementById("delivery").innerText=delivery;
-document.getElementById("total").innerText=total;
-
-if(cart.length===0){
-document.getElementById("items").innerText="Your cart is empty.";
-return;
-}
-
-document.getElementById("items").innerHTML=
-cart.map(item=>`
-<div class="cart-item">
-<div>
-<b>${item.name}</b><br>
-₹${item.price} each
-</div>
-
-<div class="controls">
-<button onclick="changeQty('${item.name}',-1)">−</button>
-<b>${item.qty}</b>
-<button onclick="changeQty('${item.name}',1)">+</button>
-<button class="remove" onclick="removeFood('${item.name}')">Remove</button>
-</div>
-
-</div>
-`).join("");
-
-}
-
-// Place Order
-function placeOrder(){
-
-let name=document.getElementById("name").value.trim();
-let phone=document.getElementById("phone").value.trim();
-let address=document.getElementById("address").value.trim();
-
-if(cart.length===0){
-alert("Please add food to cart!");
-return;
-}
-
-if(!name||!/^[6-9][0-9]{9}$/.test(phone)||!address){
-alert("Please enter valid customer details!");
-return;
-}
-
-let payment=document.querySelector('input[name="payment"]:checked').value;
-
-let subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-let total=subtotal+deliveryCharge;
-
-let orderId="FX"+Date.now().toString().slice(-8);
-
-currentOrder={
-id:orderId,
-name:name,
-phone:phone,
-address:address,
-payment:payment,
-items:cart.map(item=>({...item})),
-subtotal:subtotal,
-delivery:deliveryCharge,
-total:total
-};
-
-document.getElementById("orderId").innerText=orderId;
-document.getElementById("orderPayment").innerText=payment;
-document.getElementById("orderTotal").innerText=total;
-
-document.getElementById("success").style.display="block";
-
-document.getElementById("success").scrollIntoView({
-behavior:"smooth"
-});
-
-}
-
-// Send WhatsApp
-function sendWhatsApp(){
-
-if(!currentOrder)return;
-
-let o=currentOrder;
-
-let message="NEW ORDER - FoodExpress\n\n";
-message+="Order ID: "+o.id+"\n";
-message+="Customer: "+o.name+"\n";
-message+="Phone: "+o.phone+"\n";
-message+="Address: "+o.address+"\n";
-message+="Payment: "+o.payment+"\n\n";
-message+="ORDER ITEMS:\n";
-
-o.items.forEach(item=>{
-message+=item.name+" x "+item.qty+" = Rs."+(item.price*item.qty)+"\n";
-});
-
-message+="\nSubtotal: Rs."+o.subtotal;
-message+="\nDelivery: Rs."+o.delivery;
-message+="\nTOTAL: Rs."+o.total;
-
-let whatsappNumber="917880698540";
-
-window.open(
-"https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),
-"_blank"
-);
-
-}
-
-</script>
-
-</body>
-</html>
+:root{--maroon:#64172a;--dark:#21151a;--gold:#e5a52e;--cream:#fff8ed;--muted:#786d68;--green:#26734d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:#281d1c;font-family:Arial,"Noto Sans Devanagari",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+.topbar{background:#1d1418;color:#f8dfaa;text-align:center;padding:9px;font-size:12px}header{position:sticky;top:0;z-index:10;background:#fffaf2ee;border-bottom:1px solid #eadcc9}.nav{max-width:1180px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:900;font-size:25px;color:var(--maroon)}.brand span{color:#d58b1d}.tagline{font-size:9px;letter-spacing:2px;color:#79645b;margin-top:2px}.navlinks{display:flex;gap:24px}.navlinks a{color:#3a2c2a;text-decoration:none;font-size:14px;font-weight:700}
+.cart-pill{border:0;background:#21151a;color:white;border-radius:30px;padding:11px 17px;font-weight:700}.cart-pill b{background:var(--gold);color:#24170e;border-radius:50%;padding:3px 7px;margin-left:5px}main{max-width:1180px;margin:auto;padding:20px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:350px;background:#21151a;border-radius:25px;overflow:hidden;box-shadow:0 18px 45px #4b27301c}.hero-copy{padding:45px 42px;color:#fff;display:flex;flex-direction:column;justify-content:center}.eyebrow{color:#b47a29;font-size:11px;font-weight:900;letter-spacing:2px}
+.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.13;margin:15px 0;color:#fff5e8}.hero h1 span{color:#f2ae36}.hero p{color:#e5d5c8;line-height:1.7;max-width:470px;font-size:14px}.actions{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:13px 19px;font-weight:800}.btn-gold{background:var(--gold);color:#24170e}.btn-outline{background:transparent;border:1px solid #b99c7b;color:#fff}.hero-image{min-height:320px;background:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85') center/cover}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 38px}.promise div{background:white;border:1px solid #f0e5d8;border-radius:14px;padding:15px;text-align:center;font-size:13px;font-weight:800}.promise small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:5px}
+.menu-section{margin:38px 0 48px;scroll-margin-top:90px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px;border-bottom:1px solid #e9d9c8;padding-bottom:14px}.section-title h2{font-size:clamp(25px,4vw,35px);margin:7px 0 5px;color:var(--maroon)}.section-title p{margin:0;color:var(--muted);font-size:13px}.item-count{font-size:10px;font-weight:900;letter-spacing:1px;color:#986c3c;background:#f5e9d7;padding:8px 11px;border-radius:20px;white-space:nowrap}
+.food-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.food-card{background:white;border:1px solid #eee2d5;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 18px #4a26100a;min-width:0}.food-card img{width:100%;height:155px;object-fit:cover;background:#eee}.food-info{padding:13px;display:flex;flex-direction:column;flex:1}.food-meta{display:flex;justify-content:space-between;gap:5px;color:#a66b28;font-size:10px;font-weight:900;text-transform:uppercase}.food-info h3{font-size:16px;margin:9px 0 5px}.food-info p{font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 13px;min-height:32px}.food-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:auto}.food-bottom strong{font-size:17px;color:var(--maroon)}.food-bottom button{border:0;background:#f7ead4;color:#6c351e;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:900}
+.special{margin:35px 0;background:linear-gradient(110deg,#64172a,#26364b);border-radius:18px;padding:24px 28px;color:white}.special h3{margin:0 0 6px}.special p{margin:0;color:#f0d9ce;font-size:12px}.order-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:25px 0 45px}.panel{background:white;border:1px solid #ecdfd1;border-radius:16px;padding:20px}.panel h3{margin:0 0 15px;font-size:20px}.cart-empty{color:#92837b;font-size:13px;padding:18px 0}.cart-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f0e7dd;padding:11px 0;font-size:13px}.qty{display:flex;align-items:center;gap:7px}.qty button{width:25px;height:25px;border:0;border-radius:7px;background:#f5eadb;font-weight:900}.bill-line{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;color:#6c5d55}.bill-total{border-top:1px solid #eaded2;margin-top:7px;padding-top:12px;font-weight:900;font-size:17px;color:var(--maroon)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#6c5d55}.field input,.field textarea{width:100%;border:1px solid #e5d9cc;border-radius:9px;padding:12px;background:#fffdf9}.field textarea{min-height:75px}.payment{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;margin:6px 0 15px}.submit{width:100%;background:var(--green);color:white;border:0;border-radius:10px;padding:14px;font-weight:900}.note{font-size:10px;color:#8a7c72;line-height:1.5;margin-top:10px}
+footer{background:#21151a;color:#e9d9ca;padding:28px 20px;text-align:center}footer p{font-size:11px;color:#b9a79b;line-height:1.6}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#21151a;color:white;padding:12px 18px;border-radius:30px;font-size:13px;z-index:50;display:none}
+@media(max-width:900px){.food-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.nav{padding:12px}.navlinks{display:none}main{padding:12px}.hero{grid-template-columns:1fr}.hero-copy{padding:30px 24px}.hero-image{min-height:190px}.promise{gap:7px}.promise div{padding:11px 5px;font-size:11px}.promise small{font-size:9px}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.food-card img{height:120px}.food-info{padding:10px}.food-info h3{font-size:14px}.food-info p{font-size:10px}.food-bottom strong{font-size:15px}.food-bottom button{padding:8px}.order-layout{grid-template-columns:1fr}.section-title h2{font-size:25px}}@media(max-width:370px){.food-grid{grid-template-columns:1fr}.food-card{display:grid;grid-template-columns:38% 1fr}.food-card img{height:100%;min-height:150px}.form-grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="topbar">✦ शाही स्वाद • Italian & Chinese Flavours • Fresh Food, Fast Delivery ✦</div>
+<header><div class="nav"><div><div class="brand">Food<span>Express</span></div><div class="tagline">ROYAL TASTE • MODERN CRAVINGS</div></div><nav class="navlinks"><a href="#home">होम</a><a href="#menu">पूरा मेन्यू</a><a href="#order">ऑर्डर करें</a></nav><button class="cart-pill" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">🛒 Cart <b id="cartCount">0</b></button></div></header>
+<main><section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">✦ स्वाद का शाही अंदाज़ ✦</div><h1>पधारो म्हारे देश,<br><span>स्वाद हो हर अंदाज़!</span></h1><p>राजस्थानी थाली से लेकर Italian Pizza और Chinese स्वाद तक — हर पसंद का स्वाद, एक ही जगह। ताज़ा खाना, शानदार अनुभव!</p><div class="actions"><button class="btn btn-gold" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">पूरा मेन्यू देखें ↓</button><button class="btn btn-outline" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">ऑर्डर करें</button></div></div><div class="hero-image"></div></section>
+<div class="promise"><div>🍲 देसी स्वाद<small>राजस्थानी जायका</small></div><div>🍕 Global Flavours<small>Italian & Chinese</small></div><div>🛵 Fast Delivery<small>आपके दरवाज़े तक</small></div></div>
+<section id="menu"><div class="section-title"><div><span class="eyebrow">THE COMPLETE FOOD COLLECTION</span><h2 style="color:#281d1c">हमारा पूरा मेन्यू</h2><p>सभी डिश एक ही पेज पर — नीचे स्क्रॉल करके चुनें।</p></div></div>
+
+    <section class="menu-section">
+      <div class="section-title"><div><span class="eyebrow">FRESHLY PREPARED FOR YOU</span><h2>🏜️ RAJASTHANI SPECIAL</h2><p>Rajasthani Special के पसंदीदा स्वाद — सभी एक ही जगह।</p></div><span class="item-count">5 ITEMS</span></div>
+      <div class="food-grid">
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80" alt="Dal Baati Churma" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Rajasthani Special</span><span>★ 4.8</span></div>
+          <h3>Dal Baati Churma</h3><p>राजस्थान का पारंपरिक स्वाद, घी और चूरमा के साथ।</p>
+          <div class="food-bottom"><strong>₹179</strong><button onclick="addToCart(1)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Rajasthani Thali" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Rajasthani Special</span><span>★ 4.8</span></div>
+          <h3>Rajasthani Thali</h3><p>देसी व्यंजनों से सजी शाही थाली।</p>
+          <div class="food-bottom"><strong>₹229</strong><button onclick="addToCart(2)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80" alt="Gatte Ki Sabzi" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Rajasthani Special</span><span>★ 4.8</span></div>
+          <h3>Gatte Ki Sabzi</h3><p>मसालेदार राजस्थानी पारंपरिक सब्ज़ी।</p>
+          <div class="food-bottom"><strong>₹149</strong><button onclick="addToCart(3)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80" alt="Paneer Masala" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Rajasthani Special</span><span>★ 4.8</span></div>
+          <h3>Paneer Masala</h3><p>मलाईदार ग्रेवी में स्वादिष्ट पनीर।</p>
+          <div class="food-bottom"><strong>₹169</strong><button onclick="addToCart(4)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=700&q=80" alt="Veg Biryani" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Rajasthani Special</span><span>★ 4.8</span></div>
+          <h3>Veg Biryani</h3><p>खुशबूदार मसालों और सब्ज़ियों वाली बिरयानी।</p>
+          <div class="food-bottom"><strong>₹159</strong><button onclick="addToCart(5)">+ Add to Cart</button></div>
+        </div>
+      </article></div>
+    </section>
+    <section class="menu-section">
+      <div class="section-title"><div><span class="eyebrow">FRESHLY PREPARED FOR YOU</span><h2>🍕 ITALIAN KITCHEN</h2><p>Italian Kitchen के पसंदीदा स्वाद — सभी एक ही जगह।</p></div><span class="item-count">6 ITEMS</span></div>
+      <div class="food-grid">
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80" alt="Margherita Pizza" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Italian Kitchen</span><span>★ 4.8</span></div>
+          <h3>Margherita Pizza</h3><p>Classic cheese pizza with Italian herbs.</p>
+          <div class="food-bottom"><strong>₹199</strong><button onclick="addToCart(6)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Farmhouse Pizza" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Italian Kitchen</span><span>★ 4.8</span></div>
+          <h3>Farmhouse Pizza</h3><p>Fresh vegetables, cheese and a crispy base.</p>
+          <div class="food-bottom"><strong>₹249</strong><button onclick="addToCart(7)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80" alt="White Sauce Pasta" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Italian Kitchen</span><span>★ 4.8</span></div>
+          <h3>White Sauce Pasta</h3><p>Creamy pasta with herbs and vegetables.</p>
+          <div class="food-bottom"><strong>₹189</strong><button onclick="addToCart(8)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=700&q=80" alt="Red Sauce Pasta" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Italian Kitchen</span><span>★ 4.8</span></div>
+          <h3>Red Sauce Pasta</h3><p>Tangy tomato sauce with Italian herbs.</p>
+          <div class="food-bottom"><strong>₹179</strong><button onclick="addToCart(9)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Veg Burger" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Italian Kitchen</span><span>★ 4.8</span></div>
+          <h3>Veg Burger</h3><p>Crispy veg patty with fresh veggies.</p>
+          <div class="food-bottom"><strong>₹99</strong><button onclick="addToCart(10)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80" alt="French Fries" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Italian Kitchen</span><span>★ 4.8</span></div>
+          <h3>French Fries</h3><p>Golden crispy salted potato fries.</p>
+          <div class="food-bottom"><strong>₹89</strong><button onclick="addToCart(11)">+ Add to Cart</button></div>
+        </div>
+      </article></div>
+    </section>
+    <section class="menu-section">
+      <div class="section-title"><div><span class="eyebrow">FRESHLY PREPARED FOR YOU</span><h2>🥢 CHINESE CORNER</h2><p>Chinese Corner के पसंदीदा स्वाद — सभी एक ही जगह।</p></div><span class="item-count">5 ITEMS</span></div>
+      <div class="food-grid">
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80" alt="Veg Hakka Noodles" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Chinese Corner</span><span>★ 4.8</span></div>
+          <h3>Veg Hakka Noodles</h3><p>Street-style noodles tossed with vegetables.</p>
+          <div class="food-bottom"><strong>₹139</strong><button onclick="addToCart(12)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80" alt="Veg Manchurian" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Chinese Corner</span><span>★ 4.8</span></div>
+          <h3>Veg Manchurian</h3><p>Veg balls in a spicy Indo-Chinese sauce.</p>
+          <div class="food-bottom"><strong>₹149</strong><button onclick="addToCart(13)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80" alt="Chilli Paneer" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Chinese Corner</span><span>★ 4.8</span></div>
+          <h3>Chilli Paneer</h3><p>Paneer tossed with capsicum and sauces.</p>
+          <div class="food-bottom"><strong>₹179</strong><button onclick="addToCart(14)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Spring Rolls" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Chinese Corner</span><span>★ 4.8</span></div>
+          <h3>Spring Rolls</h3><p>Crispy rolls with a delicious veg filling.</p>
+          <div class="food-bottom"><strong>₹119</strong><button onclick="addToCart(15)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80" alt="Veg Fried Rice" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Chinese Corner</span><span>★ 4.8</span></div>
+          <h3>Veg Fried Rice</h3><p>Wok-tossed rice with fresh vegetables.</p>
+          <div class="food-bottom"><strong>₹139</strong><button onclick="addToCart(16)">+ Add to Cart</button></div>
+        </div>
+      </article></div>
+    </section>
+    <section class="menu-section">
+      <div class="section-title"><div><span class="eyebrow">FRESHLY PREPARED FOR YOU</span><h2>🥤 REFRESHING DRINKS</h2><p>Refreshing Drinks के पसंदीदा स्वाद — सभी एक ही जगह।</p></div><span class="item-count">4 ITEMS</span></div>
+      <div class="food-grid">
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Cold Coffee" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Refreshing Drinks</span><span>★ 4.8</span></div>
+          <h3>Cold Coffee</h3><p>Chilled creamy coffee.</p>
+          <div class="food-bottom"><strong>₹89</strong><button onclick="addToCart(17)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1513558161293-cafa3e3b7b1?auto=format&fit=crop&w=700&q=80" alt="Fresh Lime Soda" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Refreshing Drinks</span><span>★ 4.8</span></div>
+          <h3>Fresh Lime Soda</h3><p>Refreshing sweet and salty lime soda.</p>
+          <div class="food-bottom"><strong>₹59</strong><button onclick="addToCart(18)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1623065422902-30a2d299bdd?auto=format&fit=crop&w=700&q=80" alt="Mango Shake" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Refreshing Drinks</span><span>★ 4.8</span></div>
+          <h3>Mango Shake</h3><p>Thick and chilled mango milkshake.</p>
+          <div class="food-bottom"><strong>₹99</strong><button onclick="addToCart(19)">+ Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=700&q=80" alt="Masala Chaas" loading="lazy">
+        <div class="food-info">
+          <div class="food-meta"><span>Refreshing Drinks</span><span>★ 4.8</span></div>
+          <h3>Masala Chaas</h3><p>Traditional chilled spiced buttermilk.</p>
+          <div class="food-bottom"><strong>₹49</str
